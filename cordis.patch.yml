@@ -1,0 +1,6 @@
+- insert:
+    - id: proof
+      name: dsh-prove
+      config:
+        minGapMinutes: 30
+        remind: true

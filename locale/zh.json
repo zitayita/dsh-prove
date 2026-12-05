@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "做过才说",
+    "description": "在 agent 说「做完了」之前先记录证据。提供 proof 与 proof_status 两个工具、一条常驻规则，并可选地在回复声称完成却没有留痕时补一句提醒。",
+    "detail": "docs/DETAIL.md"
+  }
+}

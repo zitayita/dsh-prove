@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Proof before done",
+    "description": "Records evidence before an agent says a task is finished. Adds a proof tool, a proof_status tool, a standing prompt rule, and an optional reminder when a reply claims completion without any proof record.",
+    "detail": "docs/DETAIL.md"
+  }
+}
