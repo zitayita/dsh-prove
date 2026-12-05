@@ -1,6 +1,6 @@
 {
   "name": "dsh-prove",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "description": "Claim auditing for agents: record evidence before saying something is done. 阻止 agent 在没做过的情况下说做完了。",
   "keywords": [
@@ -30,5 +30,13 @@
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zitayita/dsh-prove.git"
+  },
+  "homepage": "https://github.com/zitayita/dsh-prove#readme",
+  "bugs": {
+    "url": "https://github.com/zitayita/dsh-prove/issues"
   }
 }
