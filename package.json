@@ -1,6 +1,6 @@
 {
   "name": "dsh-prove",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "type": "module",
   "description": "Claim auditing for agents: record evidence before saying something is done. 阻止 agent 在没做过的情况下说做完了。",
   "keywords": [

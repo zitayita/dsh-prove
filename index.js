@@ -22,6 +22,8 @@ const DEFAULT_CLAIM_WORDS = [
   'done', 'fixed', 'finished', 'deployed'
 ]
 
+import { randomUUID } from 'node:crypto'
+
 const RULE = `## 说「做完了」之前先留痕
 
 你要说某件事已经完成、已修好、已装好、已删除、已下载完成时，先调用 \`proof\` 工具把结果记下来：
@@ -202,7 +204,14 @@ export function apply(ctx, config) {
           const reminder = auditDecision(decision)
           const agent = decision && decision.agent
           if (reminder && agent && typeof agent.inject === 'function') {
-            Promise.resolve(agent.inject({ role: 'user', content: [{ type: 'text', text: reminder }] }))
+            // DSH v4 会话校验要求消息带 producer-owned 的 source（kind 非空且不是 plugin），
+            // 以及 id；漏了会在下次加载会话时整份日志被判 corrupt。
+            Promise.resolve(agent.inject({
+              id: randomUUID(),
+              role: 'user',
+              content: [{ type: 'text', text: reminder }],
+              source: { kind: 'dsh-proof' }
+            }))
               .catch((error) => safeLog(ctx, 'warn', '注入提醒失败：' + (error && error.message)))
           }
         } catch (error) {
